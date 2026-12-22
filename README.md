@@ -1,39 +1,35 @@
-# Desafio Alura - Projeto de Conclusão
+# From scanned school forms to a reviewable table
 
-## 🚀 Introdução
+[Português](./README.md) · [View the original notebook](./Desafio_Alura.ipynb)
 
-Este projeto foi desenvolvido como parte do desafio final da Imersão Inteligência Artificial da Alura e do Google.
+School staff receive forms that parents or guardians have filled out. A single PDF can contain photographs and scans of several forms. Finding a field means opening the file, locating the right page and reading it again.
 
+I built a Python notebook to extract fields from these pages and bring them together in a table. Staff can review the extracted values before using them in school records.
 
-## 🗒️ Descrição
+## How the prototype works
 
-Este projeto foi desenvolvido para facilitar o gerenciamento de formulários escolares, automatizando tarefas administrativas. Ao utilizar tecnologias de visão computacional e processamento de linguagem natural, o sistema extrai e organiza informações dos formulários preenchidos pelos responsáveis dos alunos. Isso simplifica o processo de coleta de dados, reduzindo erros e aumentando a eficiência do trabalho administrativo nas escolas.
+1. **Separate the pages.** Convert each PDF page into an image using `pdf2image` and Pillow.
+2. **Read the forms.** Send each image to a Gemini vision model to extract the requested information.
+3. **Organize the fields.** Use a second Gemini request to structure the extracted text consistently.
+4. **Review the result.** Load the records into a pandas DataFrame so a person can check the values against the original forms.
 
-## 💡 Ideia
+## Example for reviewers
 
-A ideia por trás deste projeto é resolver um problema enfrentado na empresa, relacionado ao processamento de formulários escolares enviados pelos responsáveis dos alunos.
+The rows below illustrate the review process using fictional data. The column names are illustrative and the values are not measured results from the notebook.
 
-## ❗ Problema
+| Source page | Student reference | Class | What a reviewer would check |
+| --- | --- | --- | --- |
+| 1 | Student A | 3B | Confirm that the class matches the form. |
+| 2 | Student B | Unclear | Check the original image before recording a class. |
 
-Os formulários enviados são geralmente escaneados ou fotografados e convertidos em PDF, resultando em documentos de difícil processamento. Além disso, o preenchimento manual e a mesclagem dos arquivos geram dificuldades adicionais para a administração.
+Handwriting, blur and incomplete scans can lead to incorrect values. A plausible result can still be wrong, so the review step matters.
 
-## ✅ Solução
+## Running the original experiment
 
-A solução proposta divide os PDFs mesclados em páginas individuais, converte cada página em imagem e utiliza a API de visão computacional Gemini Pro Vision para processamento. Em seguida, são extraídas informações estruturadas dos formulários, enviadas à API de texto do Gemini para organização. Os dados são então estruturados em um dataframe para facilitar o acesso e revisão.
+I created this prototype for the Alura and Google AI immersion programme. The original notebook uses the legacy Gemini Pro Vision API. To reproduce the experiment today, check the model identifiers and client calls against the [current Gemini API documentation](https://ai.google.dev/gemini-api/docs) before running it.
 
-## 🎉 Benefício
+Use a synthetic PDF for testing. Keep API keys outside the notebook and clear any sensitive outputs before sharing a copy.
 
-Esta solução simplifica e acelera o trabalho da administração, substituindo processos manuais por automação. Apesar de possíveis erros na extração de informações, o processo de revisão é facilitado e os riscos de inserção de dados incorretos são reduzidos.
+## What I would test next
 
-## 📚 Tecnologias Utilizadas
-
-- Python
-- Gemini Pro Vision API
-- Gemini API de Texto
-- Pandas
-- Transformação de PDF em imagem (pdf2image)
-- Bibliotecas de processamento de imagens (ex: Pillow)
-
-## 🔗 Link
-
-[Link do projeto no Google Colab](https://colab.research.google.com/drive/1sLJqdqnMNHBcQewbEltAU9jj-kw_43_m?usp=sharing6)
+I would label a small set of synthetic forms by hand and measure field-level accuracy separately for clean scans, rotated photos and blurry images. I would also track missing fields separately from incorrect values, since a blank cell is easier to spot than a plausible but incorrect answer.
